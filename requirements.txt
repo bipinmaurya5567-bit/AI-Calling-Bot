@@ -1,0 +1,11 @@
+groq
+fastapi
+uvicorn[standard]
+python-dotenv
+speechrecognition
+pyttsx3
+sounddevice
+numpy
+twilio
+pyngrok
+apscheduler

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Calling Bot — Dashboard</title>
+  <meta name="description" content="Real-time dashboard for the AI Achievement Calling Bot. View calls, transcripts, and analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🤖</span>
+        <span class="logo-text">Achievement<strong>Bot</strong></span>
+      </div>
+      <div class="header-right">
+        <span id="live-badge" class="badge badge-green">● Live</span>
+        <button class="btn btn-outline" id="btn-refresh">↻ Refresh</button>
+        <button class="btn btn-primary" id="btn-call-modal">+ New Call</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Stats Bar ──────────────────────────────────────────────────────── -->
+  <section class="stats-bar">
+    <div class="stat-card" id="stat-calls-today">
+      <div class="stat-value">—</div>
+      <div class="stat-label">Calls Today</div>
+    </div>
+    <div class="stat-card" id="stat-calls-total">
+      <div class="stat-value">—</div>
+      <div class="stat-label">Total Calls</div>
+    </div>
+    <div class="stat-card" id="stat-callers">
+      <div class="stat-value">—</div>
+      <div class="stat-label">Unique Callers</div>
+    </div>
+    <div class="stat-card" id="stat-achievements">
+      <div class="stat-value">—</div>
+      <div class="stat-label">Achievements</div>
+    </div>
+    <div class="stat-card" id="stat-avg-dur">
+      <div class="stat-value">—</div>
+      <div class="stat-label">Avg Duration</div>
+    </div>
+    <div class="stat-card" id="stat-active">
+      <div class="stat-value">—</div>
+      <div class="stat-label">Active Calls</div>
+    </div>
+  </section>
+
+  <!-- ── Main Content ───────────────────────────────────────────────────── -->
+  <main class="main">
+    <!-- Calls Table -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">📞 Call History</h2>
+        <input id="search-input" class="search-input" type="text" placeholder="Search name or phone…" />
+      </div>
+      <div class="table-wrapper">
+        <table id="calls-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Date</th>
+              <th>Duration</th>
+              <th>Transcript</th>
+            </tr>
+          </thead>
+          <tbody id="calls-tbody">
+            <tr><td colspan="6" class="empty-row">Loading calls…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Top Keywords -->
+    <section class="card keywords-card">
+      <div class="card-header">
+        <h2 class="card-title">🔑 Top Achievement Keywords</h2>
+      </div>
+      <div id="keywords-container" class="keywords-grid">
+        <p class="muted">Loading…</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Transcript Modal ───────────────────────────────────────────────── -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Call Transcript</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ── New Call Modal ─────────────────────────────────────────────────── -->
+  <div id="call-modal-overlay" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>📞 Trigger Outbound Call</h3>
+        <button class="modal-close" id="call-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Phone Number (E.164)</label>
+        <input id="call-number" class="form-input" type="tel"
+               placeholder="+91XXXXXXXXXX" />
+        <label class="form-label mt">Contact Name</label>
+        <input id="call-name" class="form-input" type="text"
+               placeholder="Bipin" />
+        <button class="btn btn-primary btn-full mt" id="btn-trigger-call">
+          Call Now
+        </button>
+        <p id="call-status-msg" class="status-msg hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── API Key Setup ──────────────────────────────────────────────────── -->
+  <div id="apikey-overlay" class="modal-overlay">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>🔑 Enter Dashboard API Key</h3>
+      </div>
+      <div class="modal-body">
+        <p class="muted">Set in your <code>.env</code> as <code>DASHBOARD_API_KEY</code></p>
+        <input id="apikey-input" class="form-input" type="password"
+               placeholder="your-secret-api-key" />
+        <button class="btn btn-primary btn-full mt" id="btn-save-key">
+          Continue →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
